@@ -1,0 +1,141 @@
+import java.util.Scanner;
+
+public class NumberPrograms {
+
+    // Q1: Print Digits (Right to Left)
+    public static void printDigitsRightToLeft(int n) {
+        while (n > 0) {
+            System.out.print(n % 10 + " ");
+            n /= 10;
+        }
+        System.out.println();
+    }
+*******************************
+    // Q2: Print Digits (Left to Right)
+    public static void printDigitsLeftToRight(int n) {
+        String num = Integer.toString(n);
+        for (int i = 0; i < num.length(); i++) {
+            System.out.print(num.charAt(i) + " ");
+        }
+        System.out.println();
+    }
+*******************************
+    // Q3: Count Digits
+    public static int countDigits(int n) {
+        int count = 0;
+        while (n > 0) {
+            count++;
+            n /= 10;
+        }
+        return count;
+    }
+*******************************
+    // Q4: Sum of Digits
+    public static int sumDigits(int n) {
+        int sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum;
+    }
+*******************************
+    // Q5: Armstrong Number
+    public static boolean isArmstrong(int n) {
+        int original = n;
+        int digits = countDigits(n);
+        int sum = 0;
+        while (n > 0) {
+            int digit = n % 10;
+            sum += Math.pow(digit, digits);
+            n /= 10;
+        }
+        return sum == original;
+    }
+*******************************
+ 7.   import java.util.Scanner;
+
+public class ExtraNumberPrograms {
+    public static boolean isHarshad(int n) {
+        int sum = 0, temp = n;
+        while (temp > 0) {
+            sum += temp % 10;
+            temp /= 10;
+        }
+        return n % sum == 0;
+    }
+*******************************
+    // Q10: Reverse a Number
+    public static int reverseNumber(int n) {
+        int rev = 0;
+        while (n > 0) {
+            rev = rev * 10 + (n % 10);
+            n /= 10;
+        }
+        return rev;
+    }
+*******************************
+    // Q11: Palindrome Number
+    public static boolean isPalindrome(int n) {
+        return n == reverseNumber(n);
+    }
+    public static int factorial(int n) {
+        int fact = 1;
+        for (int i = 1; i <= n; i++) {
+            fact *= i;
+        }
+        return fact;
+    }
+*******************************
+    // Q12: Strong Number
+    public static boolean isStrong(int n) {
+        int sum = 0, temp = n;
+        while (temp > 0) {
+            int digit = temp % 10;
+            sum += factorial(digit);
+            temp /= 10;
+        }
+        return sum == n;
+    }
+*******************************
+ // Q17: Swap First and Last Digit
+import java.util.Scanner;
+
+public class MoreNumberPrograms {
+    public static int swapFirstLast(int n) {
+        String numStr = Integer.toString(n);
+        if (numStr.length() == 1) return n; // single digit stays same
+
+        char[] digits = numStr.toCharArray();
+        char temp = digits[0];
+        digits[0] = digits[digits.length - 1];
+        digits[digits.length - 1] = temp;
+
+        return Integer.parseInt(new String(digits));
+    }
+*******************************
+    // Q19: Product of Digits
+    public static int productOfDigits(int n) {
+        int product = 1;
+        while (n > 0) {
+            int digit = n % 10;
+            product *= digit;
+            n /= 10;
+        }
+        return product;
+    }
+*******************************
+    // Q20: Sum of Even Digits
+    public static int sumOfEvenDigits(int n) {
+        int sum = 0;
+        while (n > 0) {
+            int digit = n % 10;
+            if (digit % 2 == 0) {
+                sum += digit;
+            }
+            n /= 10;
+        }
+        return sum;
+    }
+*******************************
+    
